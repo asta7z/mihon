@@ -121,7 +121,7 @@ fun MangaChapterListItem(
                         .padding(end = 12.dp)
                         .height(60.dp)
                         .aspectRatio(thumbnailRatio)
-                        .clip(MaterialTheme.shapes.extraSmall),
+                        .clip(MaterialTheme.shapes.small),
                 )
             }
 

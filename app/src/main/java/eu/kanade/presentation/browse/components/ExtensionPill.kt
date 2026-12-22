@@ -2,6 +2,7 @@ package eu.kanade.presentation.browse.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,12 +16,12 @@ import tachiyomi.presentation.core.components.material.padding
 internal fun ExtensionPill(
     text: String,
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    color: Color = MaterialTheme.colorScheme.onSecondaryContainer,
 ) {
     Text(
         text = text,
         modifier = modifier
-            .background(color = color.copy(alpha = PILL_BACKGROUND_ALPHA), shape = MaterialTheme.shapes.small)
+            .background(color = color.copy(alpha = PILL_BACKGROUND_ALPHA), shape = CircleShape)
             .padding(horizontal = MaterialTheme.padding.small, vertical = 2.dp),
         color = color,
         maxLines = 1,
@@ -29,4 +30,4 @@ internal fun ExtensionPill(
     )
 }
 
-private const val PILL_BACKGROUND_ALPHA = 0.12f
+private const val PILL_BACKGROUND_ALPHA = 0.14f

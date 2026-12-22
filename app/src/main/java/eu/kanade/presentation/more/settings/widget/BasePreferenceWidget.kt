@@ -59,7 +59,7 @@ internal fun BasePreferenceWidget(
         if (icon != null) {
             Box(
                 modifier = Modifier
-                    .padding(start = PrefsHorizontalPadding, end = 8.dp)
+                    .padding(start = PrefsHorizontalPadding)
                     .alpha(contentAlpha),
                 content = { icon() },
             )
@@ -76,8 +76,9 @@ internal fun BasePreferenceWidget(
                     text = title,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 2,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontSize = TitleFontSize,
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontSize = TitleFontSize,
+                    ),
                 )
             }
             subcomponent?.invoke(this)
@@ -103,7 +104,7 @@ internal fun Modifier.highlightBackground(highlighted: Boolean): Modifier {
     }
     val highlight by animateColorAsState(
         targetValue = if (highlightFlag) {
-            MaterialTheme.colorScheme.surfaceTint.copy(alpha = .12f)
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
         } else {
             Color.Transparent
         },
@@ -125,8 +126,8 @@ internal fun Modifier.highlightBackground(highlighted: Boolean): Modifier {
     return this.background(color = highlight)
 }
 
-internal val TrailingWidgetBuffer = 16.dp
+internal val TrailingWidgetBuffer = 12.dp
 internal val PrefsHorizontalPadding = 16.dp
-internal val PrefsVerticalPadding = 16.dp
+internal val PrefsVerticalPadding = 14.dp
 internal val TitleFontSize = 16.sp
 internal val DisabledAlpha = 0.38f

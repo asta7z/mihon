@@ -2,6 +2,7 @@ package tachiyomi.presentation.core.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -24,14 +25,14 @@ fun Pill(
 ) {
     Surface(
         modifier = modifier
-            .padding(start = 4.dp),
-        shape = MaterialTheme.shapes.extraLarge,
+            .padding(start = 6.dp),
+        shape = CircleShape,
         color = color,
         contentColor = contentColor,
     ) {
         Box(
             modifier = Modifier
-                .padding(6.dp, 1.dp),
+                .padding(horizontal = 8.dp, vertical = 2.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(

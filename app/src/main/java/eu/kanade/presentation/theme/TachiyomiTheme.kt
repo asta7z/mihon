@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
@@ -25,6 +26,8 @@ import eu.kanade.presentation.theme.colorscheme.TokyoNightColorScheme
 import eu.kanade.presentation.theme.colorscheme.YinYangColorScheme
 import eu.kanade.presentation.theme.colorscheme.YotsubaColorScheme
 import mihon.app.di.appGraph
+import tachiyomi.presentation.core.theme.PixelShapes
+import tachiyomi.presentation.core.theme.PixelTypography
 
 @Composable
 fun TachiyomiTheme(
@@ -65,6 +68,9 @@ private fun BaseTachiyomiTheme(
                 isAmoled = isAmoled,
             )
         },
+        motionScheme = MotionScheme.expressive(),
+        shapes = PixelShapes,
+        typography = PixelTypography,
         content = content,
     )
 }

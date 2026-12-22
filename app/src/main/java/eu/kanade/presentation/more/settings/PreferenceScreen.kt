@@ -1,11 +1,15 @@
 package eu.kanade.presentation.more.settings
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -15,6 +19,7 @@ import eu.kanade.presentation.more.settings.screen.SearchableSettings
 import eu.kanade.presentation.more.settings.widget.PreferenceGroupHeader
 import kotlinx.coroutines.delay
 import tachiyomi.presentation.core.components.ScrollbarLazyColumn
+import tachiyomi.presentation.core.theme.SegmentedGroupDefaults
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -44,13 +49,18 @@ fun PreferenceScreen(
     ScrollbarLazyColumn(
         modifier = modifier,
         state = state,
-        contentPadding = contentPadding,
+        contentPadding = PaddingValues(
+            top = contentPadding.calculateTopPadding() + 4.dp,
+            bottom = contentPadding.calculateBottomPadding() + 24.dp,
+        ),
+        verticalArrangement = Arrangement.spacedBy(SegmentedGroupDefaults.ItemSpacing),
     ) {
         items.fastForEachIndexed { i, preference ->
             when (preference) {
-                // Create Preference Group
                 is Preference.PreferenceGroup -> {
                     if (!preference.visible) return@fastForEachIndexed
+
+                    val visibleItems = preference.preferenceItems.filter { it.visible }
 
                     item {
                         Column {
@@ -60,25 +70,36 @@ fun PreferenceScreen(
                             )
                         }
                     }
-                    items(preference.preferenceItems) { item ->
-                        PreferenceItem(
-                            item = item,
-                            highlightKey = highlightKey,
-                        )
+                    itemsIndexed(visibleItems) { index, item ->
+                        Surface(
+                            modifier = Modifier.padding(horizontal = SegmentedGroupDefaults.HorizontalPadding),
+                            shape = SegmentedGroupDefaults.itemShape(index, visibleItems.size),
+                            color = MaterialTheme.colorScheme.surfaceContainer,
+                        ) {
+                            PreferenceItem(
+                                item = item,
+                                highlightKey = highlightKey,
+                            )
+                        }
                     }
                     item {
                         if (i < items.lastIndex) {
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(8.dp))
                         }
                     }
                 }
 
-                // Create Preference Item
                 is Preference.PreferenceItem<*, *> -> item {
-                    PreferenceItem(
-                        item = preference,
-                        highlightKey = highlightKey,
-                    )
+                    Surface(
+                        modifier = Modifier.padding(horizontal = SegmentedGroupDefaults.HorizontalPadding),
+                        shape = SegmentedGroupDefaults.SingleShape,
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                    ) {
+                        PreferenceItem(
+                            item = preference,
+                            highlightKey = highlightKey,
+                        )
+                    }
                 }
             }
         }
@@ -90,7 +111,7 @@ private fun List<Preference>.findHighlightedIndex(highlightKey: String): Int {
         if (it is Preference.PreferenceGroup) {
             buildList<String?> {
                 add(it.title) // Header
-                addAll(it.preferenceItems.map { groupItem -> groupItem.title })
+                addAll(it.preferenceItems.filter { item -> item.visible }.map { groupItem -> groupItem.title })
                 add(null) // Spacer
             }
         } else {

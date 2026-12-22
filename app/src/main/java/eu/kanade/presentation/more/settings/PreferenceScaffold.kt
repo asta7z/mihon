@@ -1,6 +1,8 @@
 package eu.kanade.presentation.more.settings
 
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import dev.icerock.moko.resources.StringResource
 import eu.kanade.presentation.components.AppBar
@@ -14,13 +16,17 @@ fun PreferenceScaffold(
     onBackPressed: (() -> Unit)? = null,
     itemsProvider: @Composable () -> List<Preference>,
 ) {
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+
     Scaffold(
-        topBar = {
+        topBarScrollBehavior = scrollBehavior,
+        topBar = { behavior ->
             AppBar(
                 title = stringResource(titleRes),
                 navigateUp = onBackPressed,
                 actions = actions,
-                scrollBehavior = it,
+                scrollBehavior = behavior,
+                large = true,
             )
         },
         content = { contentPadding ->

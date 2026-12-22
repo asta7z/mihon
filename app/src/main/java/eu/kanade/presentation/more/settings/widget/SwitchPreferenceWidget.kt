@@ -2,14 +2,19 @@ package eu.kanade.presentation.more.settings.widget
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
 import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Check
+import mihon.icons.materialsymbols.rounded.Close
 import mihon.icons.materialsymbols.rounded.Preview
 
 @Composable
@@ -32,6 +37,13 @@ fun SwitchPreferenceWidget(
                 checked = checked,
                 onCheckedChange = null,
                 enabled = enabled,
+                thumbContent = {
+                    Icon(
+                        imageVector = if (checked) MaterialSymbols.Rounded.Check else MaterialSymbols.Rounded.Close,
+                        contentDescription = null,
+                        modifier = Modifier.size(SwitchDefaults.IconSize),
+                    )
+                },
                 modifier = Modifier.padding(start = TrailingWidgetBuffer),
             )
         },

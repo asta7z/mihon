@@ -1,10 +1,13 @@
 package eu.kanade.presentation.history
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -13,6 +16,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.presentation.components.AppBar
 import eu.kanade.presentation.components.AppBarActions
@@ -35,6 +39,7 @@ import tachiyomi.presentation.core.components.material.Scaffold
 import tachiyomi.presentation.core.i18n.stringResource
 import tachiyomi.presentation.core.screens.EmptyScreen
 import tachiyomi.presentation.core.screens.LoadingScreen
+import tachiyomi.presentation.core.theme.SegmentedGroupDefaults
 import tachiyomi.presentation.core.util.collectAsState
 
 @Composable
@@ -47,8 +52,11 @@ fun HistoryScreen(
     onClickFavorite: (mangaId: Long) -> Unit,
     onDialogChange: (HistoryViewModel.Dialog?) -> Unit,
 ) {
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+
     Scaffold(
-        topBar = { scrollBehavior ->
+        topBarScrollBehavior = scrollBehavior,
+        topBar = { behavior ->
             SearchToolbar(
                 titleContent = { AppBarTitle(stringResource(MR.strings.history)) },
                 searchQuery = state.searchQuery,
@@ -66,7 +74,8 @@ fun HistoryScreen(
                         ),
                     )
                 },
-                scrollBehavior = scrollBehavior,
+                scrollBehavior = behavior,
+                large = true,
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
@@ -116,18 +125,22 @@ private fun HistoryScreenContent(
     }
 
     FastScrollLazyColumn(
-        contentPadding = contentPadding,
+        contentPadding = PaddingValues(
+            top = contentPadding.calculateTopPadding() + 4.dp,
+            bottom = contentPadding.calculateBottomPadding() + 16.dp,
+        ),
+        verticalArrangement = Arrangement.spacedBy(SegmentedGroupDefaults.ItemSpacing),
     ) {
-        items(
+        itemsIndexed(
             items = history,
-            key = { it.key },
-            contentType = {
+            key = { _, it -> it.key },
+            contentType = { _, it ->
                 when (it) {
                     is HistoryUiModel.Header -> "header"
                     is HistoryUiModel.Item -> "item"
                 }
             },
-        ) { item ->
+        ) { index, item ->
             when (item) {
                 is HistoryUiModel.Header -> {
                     ListGroupHeader(
@@ -137,10 +150,19 @@ private fun HistoryScreenContent(
                 }
                 is HistoryUiModel.Item -> {
                     val value = item.item
+                    val isFirst = index == 0 || history[index - 1] is HistoryUiModel.Header
+                    val isLast = index == history.lastIndex || history[index + 1] is HistoryUiModel.Header
+                    val shape = when {
+                        isFirst && isLast -> SegmentedGroupDefaults.SingleShape
+                        isFirst -> SegmentedGroupDefaults.TopShape
+                        isLast -> SegmentedGroupDefaults.BottomShape
+                        else -> SegmentedGroupDefaults.MiddleShape
+                    }
                     HistoryItem(
                         modifier = Modifier.animateItem(),
                         history = value,
                         timeFormatter = timeFormatter,
+                        shape = shape,
                         onClickCover = { onClickCover(value) },
                         onClickResume = { onClickResume(value) },
                         onClickDelete = { onClickDelete(value) },
